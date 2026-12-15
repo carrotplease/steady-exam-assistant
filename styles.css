@@ -7,3 +7,27 @@ main{padding-top:30px}.page{display:none;animation:fade .22s ease}.page.active{d
 .bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;height:75px;padding:7px max(16px,calc((100vw - 560px)/2)) calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(16px)}.nav-item{border:0;background:transparent;color:#9aa79f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.nav-item span{font-size:21px;line-height:1.1}.nav-item small{font-size:10px}.nav-item.active{color:#527d68}.nav-item.active span{background:#eaf2ec;border-radius:10px;padding:2px 13px}.toast{position:fixed;z-index:50;bottom:90px;left:50%;transform:translate(-50%,10px);background:#2f4338;color:white;padding:10px 16px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){.app-shell{padding-bottom:55px}.bottom-nav{position:sticky;top:0;bottom:auto;width:max-content;margin:20px auto 0;border:1px solid var(--line);border-radius:15px;height:58px;padding:4px 10px;box-shadow:var(--shadow)}.nav-item{min-width:82px;flex-direction:row;gap:7px}.nav-item span{font-size:17px}.nav-item.active span{padding:5px 8px}.welcome h1{font-size:32px}.exam-card{height:205px}.timer-card{grid-template-columns:1fr auto auto}.timer-controls{grid-column:auto}.module-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.app-shell{padding:0 17px 105px}.topbar{height:63px}.today{font-size:10px}.welcome{margin-top:8px}.welcome h1{font-size:23px}.mascot{width:56px;height:56px;font-size:33px}.exam-card{height:164px;padding:20px}.exam-card h2 strong{font-size:42px}.exam-art{right:-85px;transform:scale(.85)}.section-head{margin-top:24px}.focus-grid{grid-template-columns:1fr;gap:9px}.focus-card{padding:14px}.timer-card{padding:17px}.timer-readout{font-size:24px}.module-grid{grid-template-columns:repeat(2,1fr);gap:9px}.module-card{padding:13px;min-height:104px}.stats-grid{gap:7px}.stat-card{padding:13px 10px}.stat-card b{font-size:20px}.stat-card span,.stat-card small{font-size:10px}.page-intro h1{font-size:26px}.week-banner{padding:18px}.bottom-nav{height:68px;padding-left:8px;padding-right:8px}.nav-item span{font-size:19px}.nav-item small{font-size:10px}}
+
+/* Weekly plan and progress */
+.weekly-progress{margin-bottom:16px}
+.module-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;margin-top:17px}
+.module-progress>div:first-child{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.module-progress span{color:var(--muted);font-variant-numeric:tabular-nums}
+.module-progress .track{height:5px}
+.schedule-list{display:grid;gap:12px;margin-bottom:18px}
+.schedule-day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow)}
+.schedule-day-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.schedule-day-head .day-tag{width:42px;flex:none;padding-top:2px}
+.schedule-day-head b{font-size:13px}
+.schedule-day-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.schedule-tasks{display:grid;gap:7px}
+.schedule-task{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#f7f9f7;border-radius:10px;min-width:0}
+.schedule-task input{accent-color:#648b73;flex:none}
+.schedule-task-name{font-size:11px;flex:1;min-width:0}
+.schedule-task small{font-size:10px;color:var(--muted);white-space:nowrap}
+.schedule-task.done .schedule-task-name{text-decoration:line-through;color:#9aa69f}
+.role-tag{font-size:9px;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.role-tag.focus{background:#e7f0e9;color:#52775f}
+.role-tag.maintain{background:#eef1f5;color:#69778a}
+.role-tag.test{background:#f7efe1;color:#96743e}
+@media(max-width:620px){.module-progress-grid{gap:12px}.schedule-day{padding:13px 12px}.schedule-task{gap:6px;padding:8px 7px}.schedule-task-name{font-size:10px}.schedule-task small{font-size:9px}}
