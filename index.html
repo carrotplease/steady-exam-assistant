@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7f5"><meta name="description" content="轻量、离线优先的公务员考试备考助手">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+<title>稳稳向前 · 备考助手</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><a class="brand" href="#" aria-label="稳稳向前首页"><span class="brand-mark">稳</span><span><b>稳稳向前</b><small>备考助手</small></span></a><div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-btn" id="themeBtn" aria-label="切换主题">☼</button></div></header>
+  <main>
+    <section class="page active" id="page-home">
+      <div class="welcome"><div><p class="eyebrow">ONE STEP AT A TIME</p><h1>今天，也稳稳向前。</h1><p class="muted">不必着急，把今天该做的做好。</p></div><div class="mascot" aria-hidden="true">🐈</div></div>
+      <section class="exam-card">
+        <div class="exam-copy"><span class="pill light">备考倒计时</span><h2><strong id="countdown">—</strong><span>天</span></h2><p>距离目标考试 · 2027.01.03</p></div>
+        <div class="exam-art" aria-hidden="true"><span>✦</span><div class="sun"></div><div class="hill hill-a"></div><div class="hill hill-b"></div></div>
+      </section>
+      <div class="section-head"><div><p class="eyebrow">TODAY</p><h2>今日安排</h2></div><button class="text-btn" data-go="plan">查看计划 ↗</button></div>
+      <div class="today-card">
+        <div class="progress-line"><div><b id="todayProgressText">0 / 3 项完成</b><span class="muted" id="todayPercent">0%</span></div><div class="track"><i id="todayProgressBar"></i></div></div>
+        <div id="todayTasks" class="task-list"></div>
+      </div>
+      <div class="section-head"><div><p class="eyebrow">FOCUS</p><h2>本周重点</h2></div><span class="subtle">循序渐进，先稳基础</span></div>
+      <div class="focus-grid">
+        <article class="focus-card blue"><div class="focus-icon">∑</div><div><span>重点一</span><h3>数量关系</h3><p>巩固工程问题 · 和差倍比</p></div><button data-start="quantity">开始训练 <span>→</span></button></article>
+        <article class="focus-card green"><div class="focus-icon">▥</div><div><span>重点二</span><h3>资料分析</h3><p>列式训练 · 速算基础</p></div><button data-start="data">开始训练 <span>→</span></button></article>
+      </div>
+      <div class="section-head"><div><p class="eyebrow">QUICK RECORD</p><h2>学习计时</h2></div><button class="text-btn" data-go="training">进入训练中心 ↗</button></div>
+      <section class="timer-card">
+        <div class="timer-info"><span class="pill" id="timerStatus">准备开始</span><h3 id="timerModuleLabel">数量关系</h3><p class="muted">专注当下这一小段</p></div>
+        <div class="timer-readout" id="timerReadout">00:00:00</div>
+        <div class="timer-controls"><button class="primary-btn" id="timerToggle">开始计时</button><button class="secondary-btn" id="timerFinish" disabled>结束并保存</button></div>
+      </section>
+    </section>
+    <section class="page" id="page-training">
+      <div class="page-intro"><p class="eyebrow">PRACTICE</p><h1>训练中心</h1><p class="muted">少一点无效刷题，多一点针对性练习。</p></div>
+      <div class="module-grid" id="moduleGrid"></div>
+      <section class="panel"><div class="section-head compact"><h2>本次训练记录</h2><span class="subtle">自动保存到本机</span></div><div id="sessionSummary" class="empty-state">完成一次计时后，这里会出现你的训练记录。</div></section>
+    </section>
+    <section class="page" id="page-plan">
+      <div class="page-intro"><p class="eyebrow">YOUR ROUTINE</p><h1>学习计划</h1><p class="muted">给学习留出空间，也给复盘留出时间。</p></div>
+      <div class="week-banner"><div><span class="pill light">每周节奏</span><h2>稳定推进，不赶进度</h2><p>每天安排学习，也安排复盘。</p></div><div class="week-number">W<span id="weekNumber">—</span></div></div>
+      <div class="schedule-list" id="scheduleList"></div>
+      <section class="panel"><div class="section-head compact"><h2>每日复盘提醒</h2><span class="pill">固定保留</span></div><div class="review-row"><span class="review-time">10 分钟</span><div><b>即时复盘</b><p>练习结束后，弄清错因和正确思路。</p></div></div><div class="review-row"><span class="review-time">10 分钟</span><div><b>每日收尾</b><p>回顾今天学了什么，标记明天的起点。</p></div></div><div class="review-row"><span class="review-time">30–45 分钟</span><div><b>周日复盘</b><p>整理本周薄弱点，调整下周重点。</p></div></div></section>
+    </section>
+    <section class="page" id="page-wrong">
+      <div class="page-intro"><p class="eyebrow">MISTAKE NOTEBOOK</p><h1>错题本</h1><p class="muted">记录真正值得回头看的题，不增加额外负担。</p></div>
+      <section class="panel"><div class="section-head compact"><h2>添加一道错题</h2><span class="subtle">本地保存</span></div><form id="wrongForm" class="wrong-form"><label>所属模块<select id="wrongModule"><option value="quantity">数量关系</option><option value="data">资料分析</option><option value="verbal">言语理解</option><option value="logic">判断推理</option><option value="politics">政治理论</option><option value="general">常识判断</option></select></label><label>题目 / 知识点<textarea id="wrongTitle" rows="2" placeholder="写下题目关键词或考点…" required></textarea></label><label>错误原因<select id="wrongReason"><option>知识点不熟</option><option>不会列式 / 找不到思路</option><option>审题失误</option><option>计算错误</option><option>时间不足</option></select></label><button class="primary-btn" type="submit">保存错题</button></form></section>
+      <div class="section-head"><div><p class="eyebrow">REVIEW</p><h2>待复习</h2></div><span class="subtle" id="wrongCount">0 道</span></div><div id="wrongList" class="wrong-list"></div>
+    </section>
+    <section class="page" id="page-mine">
+      <div class="page-intro"><p class="eyebrow">YOUR PROGRESS</p><h1>我的</h1><p class="muted">看见自己的积累，不和别人比较。</p></div>
+      <div class="stats-grid"><div class="stat-card"><span>累计学习</span><b id="totalHours">0.0h</b><small>所有已保存计时</small></div><div class="stat-card"><span>完成任务</span><b id="completedTasks">0</b><small>今日任务累计</small></div><div class="stat-card"><span>训练次数</span><b id="sessionCount">0</b><small>已保存的训练段</small></div></div>
+      <section class="panel"><div class="section-head compact"><h2>数据管理</h2><span class="subtle">仅保存在当前设备</span></div><p class="muted small">换设备或清理浏览器数据前，请先导出备份。数据不会自动上传云端。</p><div class="button-row"><button class="secondary-btn" id="exportBtn">导出备份</button><label class="secondary-btn file-btn">导入备份<input type="file" id="importFile" accept="application/json"></label></div></section>
+      <section class="panel about-panel"><div class="brand"><span class="brand-mark">稳</span><span><b>稳稳向前</b><small>独立备考助手 · 离线优先</small></span></div><p class="muted small">先把每天过好，进步自然会发生。</p><span class="version">版本 1.0 · 独立项目</span></section>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="主导航">
+    <button class="nav-item active" data-page="home"><span>⌂</span><small>首页</small></button><button class="nav-item" data-page="training"><span>▤</span><small>训练</small></button><button class="nav-item" data-page="plan"><span>▦</span><small>计划</small></button><button class="nav-item" data-page="wrong"><span>✎</span><small>错题</small></button><button class="nav-item" data-page="mine"><span>◉</span><small>我的</small></button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="./app.js"></script>
+</body></html>

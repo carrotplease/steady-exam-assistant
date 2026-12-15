@@ -1,0 +1,36 @@
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='steady-exam-assistant-v1';
+const modules=[['quantity','数量关系','∑','工程问题、和差倍比'],['data','资料分析','▥','增长、比重、速算'],['verbal','言语理解','文','逻辑填空、片段阅读'],['logic','判断推理','◇','定义、类比、逻辑'],['politics','政治理论','⚑','时政与理论基础'],['general','常识判断','知','法律、人文、科技']];
+const weekly=[['周一','轻复习 / 休息','整理上周错题，不安排高强度新课'],['周二','数量关系','基础题型巩固 + 重点复盘'],['周三','资料分析','列式训练 + 计算方法'],['周四','数量关系','变式练习 + 错因整理'],['周五','言语理解 / 政治理论','保持熟悉度，适量练习'],['周六','资料分析','限时练习 + 即时复盘'],['周日','模拟 / 周复盘','回顾本周薄弱点，调整下周重点']];
+const defaultTasks=[['数量关系基础巩固','35 分钟'],['资料分析列式训练','35 分钟'],['今日复盘与整理','20 分钟']];
+let state=load(), activeModule='quantity', timerStart=null, elapsed=0, timerInterval=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{tasks:{},sessions:[],wrongs:[]}}catch{return{tasks:{},sessions:[],wrongs:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
+function dateKey(){return new Date().toLocaleDateString('en-CA')}
+function showToast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='mine')renderStats()}
+$$('.nav-item').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function renderTasks(){const done=state.tasks[dateKey()]||[];$('#todayTasks').innerHTML=defaultTasks.map((t,i)=>`<label class="task ${done.includes(i)?'done':''}"><input type="checkbox" data-task="${i}" ${done.includes(i)?'checked':''}><span>${t[0]}</span><small>${t[1]}</small></label>`).join('');const n=done.length;$('#todayProgressText').textContent=`${n} / ${defaultTasks.length} 项完成`;$('#todayPercent').textContent=Math.round(n/defaultTasks.length*100)+'%';$('#todayProgressBar').style.width=(n/defaultTasks.length*100)+'%';$$('[data-task]').forEach(c=>c.addEventListener('change',()=>{const a=state.tasks[dateKey()]||[];state.tasks[dateKey()]=c.checked?[...a,Number(c.dataset.task)]:a.filter(x=>x!==Number(c.dataset.task));save();renderTasks()}))}
+function renderModules(){$('#moduleGrid').innerHTML=modules.map(m=>`<button class="module-card ${m[0]===activeModule?'selected':''}" data-module="${m[0]}"><span class="module-symbol">${m[2]}</span><b>${m[1]}</b><small>${m[3]}</small></button>`).join('');$$('[data-module]').forEach(b=>b.addEventListener('click',()=>selectModule(b.dataset.module)))}
+function selectModule(id){activeModule=id;const m=modules.find(x=>x[0]===id);$('#timerModuleLabel').textContent=m[1];renderModules()}
+$$('[data-start]').forEach(b=>b.addEventListener('click',()=>{selectModule(b.dataset.start);go('home');if(!timerStart)startTimer()}));
+function fmt(s){s=Math.max(0,Math.floor(s));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function currentElapsed(){return elapsed+(timerStart?Math.floor((Date.now()-timerStart)/1000):0)}
+function updateTimer(){ $('#timerReadout').textContent=fmt(currentElapsed());}
+function startTimer(){if(timerStart)return;timerStart=Date.now();$('#timerToggle').textContent='暂停计时';$('#timerFinish').disabled=false;$('#timerStatus').textContent='专注进行中';timerInterval=setInterval(updateTimer,1000);updateTimer()}
+function pauseTimer(){if(!timerStart)return;elapsed=currentElapsed();timerStart=null;clearInterval(timerInterval);$('#timerToggle').textContent='继续计时';$('#timerStatus').textContent='已暂停';updateTimer()}
+$('#timerToggle').addEventListener('click',()=>timerStart?pauseTimer():startTimer());
+$('#timerFinish').addEventListener('click',()=>{const seconds=currentElapsed();if(seconds<5){showToast('计时太短，暂不保存');return}state.sessions.unshift({module:activeModule,seconds,date:dateKey(),at:new Date().toISOString()});save();timerStart=null;elapsed=0;clearInterval(timerInterval);$('#timerToggle').textContent='开始计时';$('#timerFinish').disabled=true;$('#timerStatus').textContent='已保存';updateTimer();renderSession();showToast('本次学习时间已保存')});
+function renderSession(){const s=state.sessions[0];$('#sessionSummary').textContent=s?`${modules.find(m=>m[0]===s.module)[1]} · ${Math.round(s.seconds/60)} 分钟 · ${s.date}`:'完成一次计时后，这里会出现你的训练记录。'}
+function renderPlan(){$('#scheduleList').innerHTML=weekly.map(x=>`<div class="schedule-item"><div class="day-tag">${x[0]}</div><div><b>${x[1]}</b><p>${x[2]}</p></div></div>`).join('');const d=new Date();$('#weekNumber').textContent=Math.ceil((d.getDate()+new Date(d.getFullYear(),d.getMonth(),1).getDay())/7)}
+$('#wrongForm').addEventListener('submit',e=>{e.preventDefault();state.wrongs.unshift({id:Date.now(),module:$('#wrongModule').value,title:$('#wrongTitle').value.trim(),reason:$('#wrongReason').value,date:dateKey()});save();$('#wrongTitle').value='';renderWrongs();showToast('错题已保存')});
+function renderWrongs(){$('#wrongCount').textContent=state.wrongs.length+' 道';$('#wrongList').innerHTML=state.wrongs.length?state.wrongs.map(w=>`<article class="wrong-item"><div><b>${modules.find(m=>m[0]===w.module)?.[1]||'其他'} · ${escapeHtml(w.title)}</b><p>${w.reason} · ${w.date}</p></div><button data-delete="${w.id}">已掌握</button></article>`).join(''):'<div class="empty-state">还没有错题记录。遇到值得复盘的题，再把它收进来。</div>';$$('[data-delete]').forEach(b=>b.addEventListener('click',()=>{state.wrongs=state.wrongs.filter(w=>w.id!==Number(b.dataset.delete));save();renderWrongs()}))}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderStats(){const secs=state.sessions.reduce((a,s)=>a+s.seconds,0);$('#totalHours').textContent=(secs/3600).toFixed(1)+'h';$('#completedTasks').textContent=Object.values(state.tasks).reduce((a,v)=>a+v.length,0);$('#sessionCount').textContent=state.sessions.length}
+$('#exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='稳稳向前备考数据备份.json';a.click();URL.revokeObjectURL(a.href);showToast('备份文件已导出')});
+$('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v||!Array.isArray(v.sessions)||!Array.isArray(v.wrongs)||typeof v.tasks!=='object')throw Error();state=v;save();renderAll();showToast('备份导入成功')}catch{showToast('文件格式不正确，未导入')}e.target.value=''});
+$('#themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');showToast('主题切换功能将在后续完善')});
+function renderAll(){renderTasks();renderModules();renderPlan();renderWrongs();renderSession();renderStats()}
+const now=new Date();$('#todayLabel').textContent=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});const exam=new Date('2027-01-03T00:00:00');$('#countdown').textContent=Math.max(0,Math.ceil((exam-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000));renderAll();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
